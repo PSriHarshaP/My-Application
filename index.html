@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyTour | Discover India</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #f7f5ed;
+      color: #203b32;
+      font-family: "DM Sans", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 70px rgba(24,53,43,.12);
+    }
+
+    .visual {
+      padding: 42px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(180deg, rgba(12,35,28,.15), rgba(12,35,28,.8)),
+        url("https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=85") center/cover;
+    }
+
+    .brand { font-size: 25px; font-weight: 700; }
+    .brand span, .mobile-brand span { color: #d9bd83; }
+
+    .visual-content h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(38px,4vw,55px);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .visual-content p { max-width: 390px; line-height: 1.8; color: #f0eee5; }
+    .visual-footer { font-size: 12px; color: #e3e5dc; }
+
+    .form-section {
+      padding: 55px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .mobile-brand { display: none; font-size: 24px; font-weight: 700; margin-bottom: 35px; }
+
+    .form-heading h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .form-heading p { color: #7d8982; font-size: 14px; margin-bottom: 30px; }
+
+    .tabs {
+      display: flex;
+      gap: 28px;
+      border-bottom: 1px solid #e8eae5;
+      margin-bottom: 28px;
+    }
+
+    .tab {
+      border: none;
+      background: none;
+      padding-bottom: 13px;
+      color: #89938d;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .tab.active { color: #1c5140; font-weight: 700; border-bottom: 2px solid #1c5140; }
+
+    .field { margin-bottom: 19px; }
+
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 9px; }
+
+    .field input {
+      width: 100%;
+      height: 49px;
+      border: 1px solid #dfe5df;
+      border-radius: 9px;
+      padding: 0 14px;
+      font: inherit;
+      outline: none;
+      background: #fcfdfb;
+    }
+
+    .field input:focus { border-color: #39765e; }
+
+    .password-row { display: flex; justify-content: space-between; align-items: center; }
+
+    .forgot { font-size: 12px; color: #39765e; text-decoration: none; font-weight: 600; }
+
+    .remember { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #77847c; margin: 2px 0 22px; }
+
+    .remember input { accent-color: #245c46; }
+
+    .primary-btn {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      border-radius: 9px;
+      background: #1c5140;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover { background: #143d30; }
+
+    .switch-text { text-align: center; color: #89938d; font-size: 13px; margin-top: 24px; }
+
+    .switch-text button {
+      border: none;
+      background: none;
+      color: #27664d;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .message {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #fff2e8;
+      color: #975326;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message.show { display: block; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 760px) {
+      body { padding: 12px; align-items: flex-start; }
+      .container { grid-template-columns: 1fr; max-width: 480px; min-height: auto; }
+      .visual { display: none; }
+      .form-section { padding: 35px 25px; }
+      .mobile-brand { display: block; }
+      .form-heading h2 { font-size: 30px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <section class="visual">
+      <div class="brand">My<span>Tour</span></div>
+      <div class="visual-content">
+        <h1>Every journey<br>has a story.</h1>
+        <p>Discover incredible destinations across India. Explore new places, plan memorable journeys and create stories worth remembering.</p>
+      </div>
+      <div class="visual-footer">Your journey across India begins here.</div>
+    </section>
+
+    <section class="form-section">
+      <div class="mobile-brand">My<span>Tour</span></div>
+
+      <div class="form-heading">
+        <h2 id="heading">Welcome back!</h2>
+        <p id="subheading">Sign in to continue your travel journey.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="loginTab" type="button" onclick="showLogin()">Login</button>
+        <button class="tab" id="registerTab" type="button" onclick="showRegister()">Create Account</button>
+      </div>
+
+      <div class="message" id="message" role="alert"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginMobile">Mobile Number</label>
+          <input type="tel" id="loginMobile" placeholder="Enter your 10-digit mobile number" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required>
+        </div>
+
+        <div class="field">
+          <div class="password-row">
+            <label for="loginPassword">Password</label>
+            <a class="forgot" href="forgot-password.html">Forgot password?</a>
+          </div>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required>
+        </div>
+
+        <label class="remember">
+          <input type="checkbox" id="rememberMe"> Keep me logged in
+        </label>
+
+        <button class="primary-btn" type="submit">Login to MyTour</button>
+
+        <p class="switch-text">New to MyTour?
+          <button type="button" onclick="showRegister()">Create an account</button>
+        </p>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <div class="field">
+          <label for="registerName">Your Name</label>
+          <input type="text" id="registerName" placeholder="Enter your name" maxlength="40" required>
+        </div>
+
+        <div class="field">
+          <label for="registerMobile">Mobile Number</label>
+          <input type="tel" id="registerMobile" placeholder="Enter your 10-digit mobile number" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required>
+        </div>
+
+        <div class="field">
+          <label for="registerPassword">Create Password</label>
+          <input type="password" id="registerPassword" placeholder="Create a password" minlength="8" required>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="Re-enter your password" minlength="8" required>
+        </div>
+
+        <button class="primary-btn" type="submit">Create My Account</button>
+
+        <p class="switch-text">Already registered?
+          <button type="button" onclick="showLogin()">Login here</button>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+
+    function showMessage(text) {
+      message.textContent = text;
+      message.classList.add("show");
+    }
+
+    function clearMessage() {
+      message.textContent = "";
+      message.classList.remove("show");
+    }
+
+    function showLogin() {
+      clearMessage();
+      loginForm.classList.remove("hidden");
+      registerForm.classList.add("hidden");
+      document.getElementById("heading").textContent = "Welcome back!";
+      document.getElementById("subheading").textContent = "Sign in to continue your travel journey.";
+      document.getElementById("loginTab").classList.add("active");
+      document.getElementById("registerTab").classList.remove("active");
+    }
+
+    function showRegister() {
+      clearMessage();
+      loginForm.classList.add("hidden");
+      registerForm.classList.remove("hidden");
+      document.getElementById("heading").textContent = "Join MyTour";
+      document.getElementById("subheading").textContent = "Create your account and start exploring India.";
+      document.getElementById("loginTab").classList.remove("active");
+      document.getElementById("registerTab").classList.add("active");
+    }
+
+    registerForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+      clearMessage();
+
+      const mobile = document.getElementById("registerMobile").value.trim();
+      const password = document.getElementById("registerPassword").value;
+      const confirm = document.getElementById("confirmPassword").value;
+
+      if (!/^[0-9]{10}$/.test(mobile)) {
+        showMessage("Please enter a valid 10-digit mobile number.");
+        return;
+      }
+
+      if (password.length < 8) {
+        showMessage("Password must contain at least 8 characters.");
+        return;
+      }
+
+      if (password !== confirm) {
+        showMessage("Your passwords do not match.");
+        return;
+      }
+
+      showMessage("Registration form validated! Account creation and OTP verification will be connected when we build the backend.");
+    });
+
+    loginForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+      clearMessage();
+
+      const mobile = document.getElementById("loginMobile").value.trim();
+
+      if (!/^[0-9]{10}$/.test(mobile)) {
+        showMessage("Please enter a valid 10-digit mobile number.");
+        return;
+      }
+
+      showMessage("The login screen is ready. We will connect secure login when the backend is built.");
+    });
+  </script>
+</body>
+</html>
