@@ -48,9 +48,15 @@ registerForm.addEventListener("submit", function(event) {
   event.preventDefault();
   clearMessage();
 
+  const name = document.getElementById("registerName").value.trim();
   const mobile = document.getElementById("registerMobile").value.trim();
   const password = document.getElementById("registerPassword").value;
   const confirm = document.getElementById("confirmPassword").value;
+
+  if (name.length === 0) {
+    showMessage("Please enter your name.");
+    return;
+  }
 
   if (!/^[0-9]{10}$/.test(mobile)) {
     showMessage("Please enter a valid 10-digit mobile number.");
@@ -67,9 +73,15 @@ registerForm.addEventListener("submit", function(event) {
     return;
   }
 
+  // Demo only: save display name and mobile number
+  localStorage.setItem("username", name);
+  localStorage.setItem("mobile", mobile);
+
   showMessage(
-    "Registration form validated! Account creation and OTP verification will be connected when we build the backend."
+    "Demo registration successful! You can now use the Login button."
   );
+
+  registerForm.reset();
 });
 
 // Login form validation
@@ -78,13 +90,29 @@ loginForm.addEventListener("submit", function(event) {
   clearMessage();
 
   const mobile = document.getElementById("loginMobile").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
   if (!/^[0-9]{10}$/.test(mobile)) {
     showMessage("Please enter a valid 10-digit mobile number.");
     return;
   }
 
-  showMessage(
-    "The login screen is ready. We will connect secure login when the backend is built."
-  );
+  if (password.length === 0) {
+    showMessage("Please enter your password.");
+    return;
+  }
+
+  // Demo navigation only; no real authentication yet
+  const savedMobile = localStorage.getItem("mobile");
+
+  if (savedMobile && savedMobile !== mobile) {
+    showMessage("This mobile number is not registered in this browser demo.");
+    return;
+  }
+
+  if (!savedMobile) {
+    localStorage.setItem("mobile", mobile);
+  }
+
+  window.location.href = "home.html";
 });
